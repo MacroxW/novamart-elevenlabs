@@ -6,7 +6,7 @@ import { SectionLink } from "./section-link";
 import "./styles.css";
 
 const agentId = process.env.NOVAMART_AGENT_ID || "agent_4101m8vkgt8rfjdse6jgvtbjyx1n";
-const sections = ["inicio", "catalogo", "pruebas", ...catalog.map(({ id }) => id)];
+const sections = ["inicio", "catalogo", "gestion", "devoluciones", "atencion", "pruebas", ...catalog.map(({ id }) => id)];
 const productSlugs = [...productsBySlug.keys()];
 
 export const metadata: Metadata = {
@@ -20,6 +20,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <SectionLink className="brand" href="/#inicio">NovaMart<span>.</span></SectionLink>
       <nav aria-label="Secciones">
         <SectionLink href="/#catalogo">Catálogo</SectionLink>
+        <SectionLink href="/#gestion">Pedidos y devoluciones</SectionLink>
+        <SectionLink href="/#atencion">Atención</SectionLink>
         <SectionLink href="/#pruebas">Probar a Lina</SectionLink>
       </nav>
     </div></header>

@@ -96,15 +96,15 @@ function route(handler: (body: Body, verificationSecret: string) => Response) {
   };
 }
 
-export const verifyIdentity = route((body, secret) => {
+export function verifyIdentityData(body: Body, secret: string) {
   const number = string(body, "account_number");
   const postal = string(body, "postal_code") || string(body, "postcode");
   const account = accounts.get(number);
   if (!account || account.postalCode !== postal) return json({ success: false });
   return json({ success: true, customer_name: account.name, account_number: number, verification_token: issueToken(number, secret) });
-});
+}
 
-export const lookupOrder = route((body, secret) => {
+export function lookupOrderData(body: Body, secret: string) {
   const owner = verifiedAccount(body.verification_token, secret);
   if (!owner) return json({ error: "verification_required" }, 401);
   const orderId = string(body, "order_id");
@@ -113,9 +113,9 @@ export const lookupOrder = route((body, secret) => {
   if (!order || order.owner !== owner) return json({ status: "not_found" });
   const { status, status_label, items, expected_delivery_date } = order;
   return json({ order_id: orderId, status, status_label, items, expected_delivery_date });
-});
+}
 
-export const updateShippingAddress = route((body, secret) => {
+export function updateShippingAddressData(body: Body, secret: string) {
   const owner = verifiedAccount(body.verification_token, secret);
   const number = string(body, "account_number");
   if (!owner || owner !== number) return json({ success: false, error: "verification_required" }, 401);
@@ -128,4 +128,25 @@ export const updateShippingAddress = route((body, secret) => {
   if (!order || order.owner !== owner) return json({ success: false, error: "not_found" });
   if (order.status !== "processing") return json({ success: false, error: "order_not_pending" });
   return json({ success: true, updated_at: new Date().toISOString() });
-});
+}
+
+export function openReturnRequest(body: Body, secret: string) {
+  const owner = verifiedAccount(body.verification_token, secret);
+  if (!owner) return json({ success: false, error: "verification_required" }, 401);
+
+  const orderId = string(body, "order_id");
+  const order = orders.get(orderId);
+  if (!order || order.owner !== owner) return json({ success: false, error: "not_found" }, 404);
+  if (order.status !== "shipped") return json({ success: false, error: "order_not_shipped" }, 409);
+  const reason = string(body, "reason");
+  if (!["damaged", "wrong_item", "changed_mind", "other"].includes(reason)) {
+    return json({ success: false, error: "invalid_reason" }, 400);
+  }
+
+  const reference = signature(`return-demo:${owner}:${orderId}`, secret).slice(0, 12);
+  return json({ success: true, reference: `DEV-${reference}`, status: "pending_review" });
+}
+
+export const verifyIdentity = route(verifyIdentityData);
+export const lookupOrder = route(lookupOrderData);
+export const updateShippingAddress = route(updateShippingAddressData);
