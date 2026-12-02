@@ -4,8 +4,9 @@ import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { createElement, useEffect, useRef, useState } from "react";
 import { navigateSection } from "./section-link";
+import { parseHandoff, publishHandoff } from "./handoff-context";
 
-type ClientTool = (params: { target?: unknown }) => Promise<string>;
+type ClientTool = (params: { target?: unknown; reason?: unknown; questions?: unknown }) => Promise<string>;
 type CallEvent = CustomEvent<{ config: { clientTools?: Record<string, ClientTool> } }>;
 
 function waitForDestination(find: () => HTMLElement | null): Promise<boolean> {
@@ -40,8 +41,22 @@ export default function LinaWidget({ agentId, sections, productSlugs }: {
     const allowedProducts = new Set(productSlugs);
     const registerTools = (event: Event) => {
       const { config } = (event as CallEvent).detail;
+      publishHandoff(null);
       config.clientTools = {
         ...config.clientTools,
+        async open_human_handoff({ reason, questions }) {
+          publishHandoff(parseHandoff(reason, questions));
+          const section = location.pathname === "/" ? document.getElementById("atencion") : null;
+          if (section) {
+            await navigateSection(section);
+          } else {
+            router.push("/#atencion");
+            if (!await waitForDestination(() => location.pathname === "/" ? document.getElementById("atencion") : null)) {
+              return "No se pudo abrir la pantalla de Atención.";
+            }
+          }
+          return "Se abrió el chat de demostración de Atención con el motivo y las preguntas previas. No hay una persona conectada.";
+        },
         async navigate_catalog({ target }) {
           if (typeof target !== "string") return "No se encontró esa sección o producto.";
 

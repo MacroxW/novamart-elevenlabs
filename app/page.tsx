@@ -5,6 +5,7 @@ import { ProductSharedElement } from "./product-shared-element";
 import Scenarios from "./scenarios";
 import { SectionLink } from "./section-link";
 import SupportConsole from "./support-console";
+import HumanChat from "./human-chat";
 
 export default function Home() {
   return <main className="wrap">
@@ -42,12 +43,7 @@ export default function Home() {
         </div>)}
       </section>
       <SupportConsole />
-      <section className="section support-contact" id="atencion" tabIndex={-1} aria-labelledby="contact-title">
-        <div>
-          <h2 id="contact-title">Atención NovaMart</h2>
-          <p>En esta demo, Lina puede orientarte cuando un caso necesita atención humana.</p>
-        </div>
-      </section>
+      <HumanChat />
       <section className="section tests" id="pruebas" tabIndex={-1} aria-labelledby="tests-title">
         <h2 id="tests-title">Probá a Lina</h2>
         <p className="section-intro">Copiá un mensaje, abrí el widget y elegí <strong>Mensaje</strong>. Empezá una conversación nueva para cada caso y usá solo datos ficticios.</p>
