@@ -6,16 +6,37 @@ body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,
 .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4.5rem}
 .brand{color:var(--ink);text-decoration:none;font-size:1.45rem;font-weight:800;letter-spacing:-.06em}
 .brand span{color:#48783c}
-.badge{font-size:.82rem;color:var(--dim);text-align:right}
+.top nav{display:flex;gap:clamp(.7rem,3vw,1.75rem);font-size:.93rem}
+.top nav a{color:var(--dim);font-weight:650;text-underline-offset:.2em}
 .hero{margin-top:2.4rem;padding:clamp(1.65rem,5vw,4rem);background:var(--ink);color:#f3f9ee;border-radius:1.5rem}
 .eyebrow{color:var(--accent);font-size:.85rem;font-weight:750;margin:0 0 .85rem}
 h1{margin:0;max-width:14ch;font-size:clamp(2.8rem,8vw,5.7rem);letter-spacing:-.07em;line-height:.98;text-wrap:balance}
 .intro{max-width:37rem;color:#deebe0;font-size:clamp(1rem,2.5vw,1.25rem);margin:1.5rem 0 0}
-.widget-guide{display:inline-block;padding:.65rem 1rem;margin:1.5rem 0 0;background:var(--accent);color:var(--ink);border-radius:.55rem;font-weight:700}
-.topics{margin:2.5rem 0 2rem}
-.topics h2{font-size:1.55rem;letter-spacing:-.035em;margin:0 0 .8rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
-article{padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:1rem;background:#fff}
-article h3{margin:0 0 .35rem;font-size:1.1rem}
-article p{margin:0;color:var(--dim)}
+.widget-guide{display:inline-block;padding:.65rem 1rem;margin:1.5rem 0 0;background:var(--accent);color:var(--ink);border-radius:.55rem;font-weight:700;text-decoration:none}
+.widget-guide:hover{background:#e2fbc1}
+.widget-hint{margin:.6rem 0 0;color:#deebe0;font-size:.9rem}
+.section{margin:3.1rem 0 2.7rem;scroll-margin-top:1.2rem}
+.section h2{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.045em;margin:0 0 .5rem}
+.section-intro{margin:0 0 1.4rem;color:var(--dim);max-width:48rem}
+.category{margin-top:1.5rem}
+.category-title{font-size:1.15rem;margin:0 0 .65rem}
+.product-grid,.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.85rem}
+.product-grid{list-style:none;margin:0;padding:0}
+.product,.scenario{padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:1rem;background:#fff}
+.product{display:flex;flex-direction:column}
+.product h4,.scenario h3{margin:0 0 .35rem;font-size:1.1rem;line-height:1.25}
+.product p,.scenario p{margin:0;color:var(--dim)}
+.product p:not(.price){font-size:.93rem;flex:1}
+.product .price{margin-top:.8rem;color:var(--ink);font-weight:750;font-variant-numeric:tabular-nums}
+.tests{border-top:1px solid var(--line);padding-top:2rem}
+.scenario-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));align-items:start}
+.scenario .topic-label{font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.04em;margin:0 0 .5rem}
+.scenario blockquote{margin:.7rem 0;padding:.55rem .7rem;background:#eff5eb;border-radius:.45rem}
+.copy-button{background:var(--ink);color:#fff;border:0;border-radius:.45rem;padding:.45rem .7rem;font:inherit;font-weight:650;cursor:pointer}
+.copy-button:hover{background:#254c3b}
+.scenario details{margin-top:.75rem;font-size:.93rem}
+.scenario summary{cursor:pointer;font-weight:650;color:var(--ink)}
+.scenario details p{margin-top:.45rem}
+.copy-status{min-height:1.5rem;margin:.75rem 0 0;color:var(--dim)}
+:focus-visible{outline:3px solid #49783c;outline-offset:3px}
 footer p{border-top:1px solid var(--line);padding:1rem 0 6rem;margin:0;color:var(--dim);font-size:.875rem}
