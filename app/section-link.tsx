@@ -1,6 +1,7 @@
 "use client";
 
 import type { AnchorHTMLAttributes } from "react";
+import Link from "next/link";
 
 export function navigateSection(target: HTMLElement): void | Promise<void> {
   const showTarget = () => {
@@ -16,10 +17,10 @@ export function navigateSection(target: HTMLElement): void | Promise<void> {
   showTarget();
 }
 
-export function SectionLink({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) {
-  return <a {...props} href={href} onClick={(event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = href?.startsWith("#") && document.getElementById(href.slice(1));
+export function SectionLink({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: `/#${string}` }) {
+  return <Link {...props} href={href} onNavigate={(event) => {
+    if (location.pathname !== "/") return;
+    const target = document.getElementById(href.slice(2));
     if (!target) return;
     event.preventDefault();
     void navigateSection(target);
