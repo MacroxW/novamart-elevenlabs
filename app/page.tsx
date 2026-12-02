@@ -45,9 +45,8 @@ export default function Home() {
       <section className="section support-contact" id="atencion" tabIndex={-1} aria-labelledby="contact-title">
         <div>
           <h2 id="contact-title">Atención NovaMart</h2>
-          <p>Pedí ayuda a una persona si Lina no puede resolver tu consulta.</p>
+          <p>En esta demo, Lina puede orientarte cuando un caso necesita atención humana.</p>
         </div>
-        <a className="widget-guide" href="tel:+5491150243087">Llamar al +54 9 11 5024-3087</a>
       </section>
       <section className="section tests" id="pruebas" tabIndex={-1} aria-labelledby="tests-title">
         <h2 id="tests-title">Probá a Lina</h2>
