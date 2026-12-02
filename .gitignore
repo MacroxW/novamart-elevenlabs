@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+index.html
+NovaMart-demo.mp4
+NovaMart-alcance-y-demo.md
+NovaMart-procedimientos.jpg
+*.pem
+*.key
+*.p12
+*.pfx
