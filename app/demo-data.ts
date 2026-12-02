@@ -1,17 +1,17 @@
 export const catalog = [
-  { category: "Electrónica", products: [
-    { name: "Sonido Air Mini", price: 39, description: "Auriculares inalámbricos con micrófono, estuche USB‑C y seis horas de uso." },
-    { name: "Sonido Air Plus", price: 79, description: "Auriculares inalámbricos con cancelación activa de ruido y diez horas por carga." },
-    { name: "NovaCharge 20", price: 29, description: "Batería portátil de 10.000 mAh, USB‑C y hasta 20 W." },
-    { name: "NovaView 24", price: 149, description: "Monitor IPS Full HD de 24 pulgadas, HDMI y base inclinable." },
-    { name: "EcoTab 10", price: 189, description: "Tableta de 10 pulgadas con Wi‑Fi y 64 GB, para lectura y videollamadas." },
+  { id: "electronica", category: "Electrónica", products: [
+    { image: "sonido-air-mini", alt: "Auriculares blancos en su estuche de carga", name: "Sonido Air Mini", price: 39, description: "Auriculares inalámbricos con micrófono, estuche USB‑C y seis horas de uso." },
+    { image: "sonido-air-plus", alt: "Auriculares negros en su estuche de carga", name: "Sonido Air Plus", price: 79, description: "Auriculares inalámbricos con cancelación activa de ruido y diez horas por carga." },
+    { image: "novacharge-20", alt: "Batería portátil compacta", name: "NovaCharge 20", price: 29, description: "Batería portátil de 10.000 mAh, USB‑C y hasta 20 W." },
+    { image: "novaview-24", alt: "Monitor de escritorio con base inclinable", name: "NovaView 24", price: 149, description: "Monitor IPS Full HD de 24 pulgadas, HDMI y base inclinable." },
+    { image: "ecotab-10", alt: "Tableta negra con pantalla de diez pulgadas", name: "EcoTab 10", price: 189, description: "Tableta de 10 pulgadas con Wi‑Fi y 64 GB, para lectura y videollamadas." },
   ] },
-  { category: "Hogar", products: [
-    { name: "Terra Brew", price: 59, description: "Cafetera de filtro de ocho tazas, con jarra de vidrio y filtro reutilizable." },
-    { name: "Luz Clara Flex", price: 34, description: "Lámpara LED de escritorio con tres tonos de luz y brazo ajustable." },
-    { name: "Casa Clean Mini", price: 89, description: "Aspiradora de mano recargable para migas y superficies pequeñas." },
-    { name: "Aire Nube 2", price: 49, description: "Humidificador de dos litros que se apaga cuando se queda sin agua." },
-    { name: "Brisa Desk", price: 35, description: "Ventilador USB‑C de escritorio con tres velocidades y cabezal inclinable." },
+  { id: "hogar", category: "Hogar", products: [
+    { image: "terra-brew", alt: "Cafetera de filtro con jarra de vidrio", name: "Terra Brew", price: 59, description: "Cafetera de filtro de ocho tazas, con jarra de vidrio y filtro reutilizable." },
+    { image: "luz-clara-flex", alt: "Lámpara de escritorio con brazo ajustable", name: "Luz Clara Flex", price: 34, description: "Lámpara LED de escritorio con tres tonos de luz y brazo ajustable." },
+    { image: "casa-clean-mini", alt: "Aspiradora de mano inalámbrica", name: "Casa Clean Mini", price: 89, description: "Aspiradora de mano recargable para migas y superficies pequeñas." },
+    { image: "aire-nube-2", alt: "Humidificador compacto con tanque translúcido", name: "Aire Nube 2", price: 49, description: "Humidificador de dos litros que se apaga cuando se queda sin agua." },
+    { image: "brisa-desk", alt: "Ventilador compacto de escritorio", name: "Brisa Desk", price: 35, description: "Ventilador USB‑C de escritorio con tres velocidades y cabezal inclinable." },
   ] },
 ];
 
